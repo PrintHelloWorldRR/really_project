@@ -1066,7 +1066,7 @@ print("Очки игроков (с пропусками):\n", scores)
 print("Имена:", players)"""
 
 import pandas as pd
-#1
+"""#1
 students = {
     'name': ['Ivan' , 'Misha' , 'Vova'],
     'age': [25 , 20 , 32],
@@ -1083,9 +1083,26 @@ print(df_new.columns)
 print(df_new.index)
 print(df_new.values)
 print(df_new.head(2))
-print(df_new.tail(2))
+print(df_new.tail(2))"""
 #4
-employees = [
+
+
+"""#6
+#1
+print(df['salary'])
+print(df[['name', 'age']])
+print(df[df['age'] > 25])
+#2
+print(df.loc[1])
+print(df.loc[2,'salary'])
+print(df.loc[:,'age'])
+print(df.loc[0:1])
+#3
+print(df.iloc[2,0])
+print(df.iloc[0,2])
+print(df.iloc[0:2])
+print(df.iloc[:,[0,2]])"""
+"""employees = [
     ['Ivan' , 25 , 25000],
     ['Misha' , 20 , 40000],
     ['Vova' , 32 , 60000]
@@ -1093,3 +1110,150 @@ employees = [
 
 df = pd.DataFrame(employees , columns=['name' ,'age' , 'salary'])
 print(df)
+
+df['bonus'] = [5000, 3000, 7000]
+df['salary_year'] = df['salary'] * 12
+df['is_adult'] = df['age'] > 25
+print(df)
+
+del df['age']
+df['test'] = 0
+del df['test']
+print(df)"""
+
+"""data = {
+    'name': ['Ivan', 'Misha', 'Vova', 'Alex'],
+    'age': [25, None, 32, None],
+    'salary': [25000, 40000, None, 35000]
+}
+
+df = pd.DataFrame(data)
+
+print(df.isnull())
+df = df.dropna(how="any")
+print(df)
+data = {
+    'name': ['Ivan', 'Misha', 'Vova', 'Alex'],
+    'age': [25, None, 32, None],
+    'salary': [25000, 40000, None, 35000]
+}
+
+df = pd.DataFrame(data)
+df = df.fillna(value=0)
+print(df)
+data = {
+    'name': ['Ivan', 'Misha', 'Vova', 'Alex'],
+    'age': [25, None, 32, None],
+    'salary': [25000, 40000, None, 35000]
+}
+
+df = pd.DataFrame(data)
+print(df)
+df = df.fillna(value=df[['age','salary']].mean())
+print(df)
+#df.fillna(value=df.mean())
+#print(df)"""
+"""emps = pd.DataFrame({
+    'name': ['Ivan', 'Misha', 'Vova'],
+    'age': [25, 20, 32]
+})
+salary = pd.DataFrame({
+    'salary': [25000, 40000, 60000]
+})
+result1 = emps.join(salary)
+print(result1)
+result2 = emps.join(salary , how = 'inner')
+print(result2)
+result3 = emps.join(salary , how = 'outer')
+print(result3)
+emps = pd.DataFrame({
+    'name': ['Ivan', 'Misha', 'Vova'],
+}, index=[0, 1, 2])
+
+salary = pd.DataFrame({
+    'salary': [25000, 40000, 60000]
+}, index=[0, 1, 3])
+print(emps.join(salary , how = 'left'))
+print(emps.join(salary , how = 'right'))
+print(emps.join(salary , how = 'inner'))
+print(emps.join(salary , how = 'outer'))
+employees = pd.DataFrame({
+    'employee_id': [101, 102, 103],
+    'name': ['Ivan', 'Misha', 'Vova']
+})
+salary = pd.DataFrame({
+    'id': [101, 102, 103],
+    'salary': [25000, 40000, 60000]
+})
+result1 = employees.merge(salary , left_on = 'employee_id' , right_on = 'id')
+print(result1)
+employees = pd.DataFrame({
+    'employee_id': [101, 102],
+    'name': ['Ivan', 'Misha']
+})
+orders = pd.DataFrame({
+    'employee_id': [101, 101, 102, 101],
+    'order': ['A', 'B', 'C', 'D']
+})
+result = employees.merge(orders , on = 'employee_id')
+print(result)"""
+
+"""orders = pd.DataFrame({
+    'Empno': [1001, 1001, 1002, 1002, 1002, 1003],
+    'Total': [100, 200, 150, 250, 300, 500]
+})
+
+orders_group = orders.groupby(["Empno"])
+print(orders_group)
+orders_group_mean = orders_group["Total"].mean()
+print(orders_group_mean)
+orders_group_sum = orders_group["Total"].sum()
+print(orders_group_sum)
+#4
+print((150+250+300)/3)
+print(orders.groupby(['Empno'])['Total'].mean())"""
+
+"""semployees = {
+    'name': ['Ivan', 'Misha', 'Vova', 'Alex'],
+    'age': [25, 20, 32, 28],
+    'salary': [25000, 40000, 60000, 35000]
+}
+
+df = pd.DataFrame(employees)
+df.to_csv("employees.csv" , index=False)
+df_new = pd.read_csv('employees.csv')
+print(df_new)
+
+df_new = pd.read_csv("employees.csv" , usecols=['name' , 'salary'])
+print(df_new)
+df_new = pd.read_csv("employees.csv" , nrows=2)
+print(df_new)
+df.to_excel('employees.xlsx' , index=False)"""
+"""import matplotlib.pyplot as plt
+data = {
+    'Date': [
+        '2025-09-01',
+        '2025-09-02',
+        '2025-09-03',
+        '2025-09-04',
+        '2025-09-05',
+        '2025-09-06'
+    ],
+    'Sales': [100, 150, 200, 120, 180, 240]
+}
+
+df = pd.DataFrame(data)
+#1
+df["Date"] = pd.to_datetime(df['Date'])
+print(df.info())
+#2
+
+df = df.set_index("Date")
+print(df)
+df.plot()
+plt.show()
+#4
+infFor3Days = df.resample("3D").mean()
+print(infFor3Days)
+#5
+print( (100 + 150 + 200) / 3 , (120 + 180 + 240) / 3)"""
