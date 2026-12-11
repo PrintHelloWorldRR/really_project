@@ -1257,3 +1257,42 @@ infFor3Days = df.resample("3D").mean()
 print(infFor3Days)
 #5
 print( (100 + 150 + 200) / 3 , (120 + 180 + 240) / 3)"""
+
+import matplotlib.pyplot as plt
+
+"""days = [1, 2, 3, 4, 5]
+sales = [100, 150, 120, 200, 180]
+expenses = [50, 70, 60, 90, 80]"""
+
+"""plt.pie(sales , labels=days , autopct="%1.1f%%")
+plt.title("Продажи магазина")
+plt.xlabel("Days")
+plt.ylabel("Sales")
+plt.grid()
+plt.legend()
+plt.show()"""
+
+"""fig, ax = plt.subplots(1, 2)
+ax[0].plot(days, sales)
+ax[1].plot(days , expenses)
+plt.show()"""
+import seaborn as sns
+import plotly.express as px
+days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+sales = [100, 150, 120, 200, 180, 250, 300]
+expenses = [50, 70, 60, 90, 80, 120, 150]
+plt.bar(days , sales)
+plt.title("Sales for week")
+plt.xlabel("Days")
+plt.ylabel("Sales")
+plt.grid()
+plt.show()
+
+sns.lineplot(x=days,y=expenses)
+plt.title("Days and expenses")
+plt.show()
+
+fig = px.line(x = days , y = sales ,labels ={"x": "Дни", "y": "Продажи"},\
+                title = "Interactive chart sales")
+
+fig.show()
